@@ -39,19 +39,19 @@ Less than one week after the launch of Valuables, we're already seeing people us
 
 Shortly after Valuables dropped, people started figuring out inventive ways of using them, driving more dynamic interactions around the concept than simply "I bought this tweet." There are many more collected in [this thread](https://twitter.com/niftytime/status/1340700766818844672?s=20) but I wanted to highlight my favorites here. 
 
-1.
+1\.
 
 Grammy award-winning artist RAC has fully embraced the use of NFTs for creative releases, previously creating an [Ethereum-based community token with Zora](https://blog.ourzora.com/home/introducing-rac). Soon after Valuables came out, he used the concept to create a Twitter-exclusive music drop that he advertised and auctioned off "ownership" of. Again, the music file is easy to rip from Twitter and distribute so this isn't a matter of presence/absence, but ownership of a brand new derivative pattern with its own liquidity (and, honestly, bragging rights). 
 
 <blockquote class="twitter-tweet tw-align-center"><p lang="en" dir="ltr">&gt;&gt; <a href="https://twitter.com/Cent?ref_src=twsrc%5Etfw">@cent</a> allows anybody to buy tweets. only 1/1 available. <br><br>&gt;&gt; to play with this concept, I created a unique piece of music yesterday. <br><br>&gt;&gt; several people have bid on it, current offer is $350. <br><br>&gt;&gt; I&#39;ll accept the highest bid Dec 22 at noon PST. <a href="https://t.co/v2IBrSK6k3">https://t.co/v2IBrSK6k3</a> <a href="https://t.co/jwDrNZaqUP">https://t.co/jwDrNZaqUP</a></p>&mdash; RAC (@RAC) <a href="https://twitter.com/RAC/status/1341123259341783040?ref_src=twsrc%5Etfw">December 21, 2020</a></blockquote>
 
-2.
+2\.
 
 Crypto artists can sell Twitter announcements of new art and/or further explanations of them, creating packages bundling a work with its backstory. This can add depth to an art collection by offering artist commentary or process updates along with each piece.
 
 <blockquote class="twitter-tweet tw-align-center"><p lang="en" dir="ltr">COLLECTOR ALERT<br><br>If you own any of my <a href="https://twitter.com/hashtag/cryptoart?src=hash&amp;ref_src=twsrc%5Etfw">#cryptoart</a> and you bid $1 on the tokenized tweet announcement for that piece, I will accept so you have the set. Just DM the link to the art and I&#39;ll verify.</p>&mdash; Coldie (@Coldie) <a href="https://twitter.com/Coldie/status/1340369148837199872?ref_src=twsrc%5Etfw">December 19, 2020</a></blockquote>
 
-3. 
+3\.
 
 Emoji art! Why not just use Twitter as a primary vehicle for an artwork? 
 

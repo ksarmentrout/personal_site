@@ -3,7 +3,7 @@ title: "Post 005: Christmas Break"
 date: "2020-12-20"
 draft: False
 path: "/writing/005-christmas-break"
-featuredImage: "../../images/blog/cards/wp_005_card.png" 
+featuredImage: "../../images/blog/cards/wp_005_card.png"
 tags: []
 ---
 
@@ -20,4 +20,4 @@ Just posting Small Stuff this week - I'm getting ready for Christmas break and a
 
 Until next time,
 
-\ - Keaton
+\- Keaton

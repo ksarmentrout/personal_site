@@ -33,11 +33,11 @@ When you hear a sound, it has been shaped by whatever environment you're in. A m
 
 Even if you're not listening in a "space" and instead piping music directly into your head via headphones, the construction of the of those headphones dictates how the music sounds. Smaller speaker sizes are worse at reproducing lower frequencies, for example, leaving music more "tinny" or "hollow" sounding. Your experience of music is *always* shaped by the mechanics of how it reaches your ear.
 
-Instead of evoking a particular place by matching the mood with songs, you can instead *change* a song to mimic how it would sound in that place. For example, think about the wide open spaces and reflective walls of a church. By adding long reverb tails and echo to a recording, dragging the remnant of each note out long after it is done playing, you can recreate the acoustic effects of a church and ground the listener into the environment that way. There's a genre of youtube video with the approximate formula "<song> but <x>" that does this style of environment building. 
+Instead of evoking a particular place by matching the mood with songs, you can instead *change* a song to mimic how it would sound in that place. For example, think about the wide open spaces and reflective walls of a church. By adding long reverb tails and echo to a recording, dragging the remnant of each note out long after it is done playing, you can recreate the acoustic effects of a church and ground the listener into the environment that way. There's a genre of youtube video with the approximate formula "\<song> but \<x>" that does this style of environment building. 
 
-`youtube: https://www.youtube.com/watch?v=9mBpYzwmDx8`
+<div class="embedVideo-container"><iframe title="" width="800" height="400" src="https://www.youtube-nocookie.com/embed/9mBpYzwmDx8" class="embedVideo-iframe" style="border:0" loading="eager" allowfullscreen sandbox="allow-same-origin allow-scripts allow-popups"></iframe></div>
 
-In this case, it doesn't really matter what the song is. There are a few different "<song> but you are in a bathroom at a party" videos and they all work as long as the song is something that you could expect to hear while actually at a party. The reason why they work is because the physical space of the bathroom changes how you perceive the song, so mimicking those changes immediately creates a sense of place. The link between music and place has been made via modification. 
+In this case, it doesn't really matter what the song is. There are a few different "\<song> but you are in a bathroom at a party" videos and they all work as long as the song is something that you could expect to hear while actually at a party. The reason why they work is because the physical space of the bathroom changes how you perceive the song, so mimicking those changes immediately creates a sense of place. The link between music and place has been made via modification. 
 
 This type of worldbuilding goes beyond "what would you listen to at a place?" and asks "how are you hearing the music while you're at that place?" 
 
@@ -45,7 +45,7 @@ This type of worldbuilding goes beyond "what would you listen to at a place?" an
 
 Ólafur Arnalds in 2016 released an album "Island Songs" with an accompanying movie documenting its creation, meant to be a "portrait of Iceland." Made across 7 weeks in 7 different locations with all Icelandic artists, this project is a celebration of Icelandic art and culture and tries to capture the intangible qualities of that country along with its history within the music. 
 
-`youtube: https://www.youtube.com/watch?v=JiWwwYClEs0`
+<div class="embedVideo-container"><iframe title="" width="800" height="400" src="https://www.youtube-nocookie.com/embed/JiWwwYClEs0" class="embedVideo-iframe" style="border:0" loading="eager" allowfullscreen sandbox="allow-same-origin allow-scripts allow-popups"></iframe></div>
 
 It's of course entirely subjective whether Iceland comes to mind when hearing any particular track from the album. It's entirely possible that some people from Iceland would disagree with the album being an accurate portrayal of the country at all. The process, though, starting from a place and working backwards to discover what sounds best fit the location, is a very direct confluence of music and context. At the very least, it's a look into how a given musical artist interprets their experience of that place. Here, the link between music and place has been made via creation.
 
