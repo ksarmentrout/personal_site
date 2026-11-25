@@ -1,0 +1,134 @@
+# Netlify settings: how the site is built, response headers, and redirects
+# from old URLs. Node version comes from .nvmrc.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=63072000"
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+
+# ---- Old URLs -------------------------------------------------------------
+# Posts lived under /blog/ until January 2026, then briefly under
+# /writing/weekly-post-NNN before getting their current names.
+
+[[redirects]]
+  from = "/about"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog"
+  to = "/writing/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/weekly-post-11-15-20"
+  to = "/writing/000-blog-intro/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/weekly-post-000"
+  to = "/writing/000-blog-intro/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/weekly-post-001"
+  to = "/writing/001-wisdom-of-the-flock/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/weekly-post-002"
+  to = "/writing/002-acknowledge-the-stars-acknowledge-the-land/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/weekly-post-003"
+  to = "/writing/003-worlding-and-gaming/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/weekly-post-004"
+  to = "/writing/004-music-and-spaces/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/weekly-post-005"
+  to = "/writing/005-christmas-break/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/weekly-post-006"
+  to = "/writing/006-buying-tweets/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/new-models-of-music-release-pt-1-abundance"
+  to = "/writing/007-new-models-of-music-release-pt-1-abundance/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/new-models-of-music-release-pt-2-scarcity"
+  to = "/writing/008-new-models-of-music-release-pt-2-scarcity/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/building-better-online-spaces"
+  to = "/writing/009-building-better-online-spaces/"
+  status = 301
+
+[[redirects]]
+  from = "/writing/weekly-post-000"
+  to = "/writing/000-blog-intro/"
+  status = 301
+
+[[redirects]]
+  from = "/writing/weekly-post-001"
+  to = "/writing/001-wisdom-of-the-flock/"
+  status = 301
+
+[[redirects]]
+  from = "/writing/weekly-post-002"
+  to = "/writing/002-acknowledge-the-stars-acknowledge-the-land/"
+  status = 301
+
+[[redirects]]
+  from = "/writing/weekly-post-003"
+  to = "/writing/003-worlding-and-gaming/"
+  status = 301
+
+[[redirects]]
+  from = "/writing/weekly-post-004"
+  to = "/writing/004-music-and-spaces/"
+  status = 301
+
+[[redirects]]
+  from = "/writing/weekly-post-005"
+  to = "/writing/005-christmas-break/"
+  status = 301
+
+[[redirects]]
+  from = "/writing/weekly-post-006"
+  to = "/writing/006-buying-tweets/"
+  status = 301
+
+[[redirects]]
+  from = "/writing/new-models-of-music-release-pt-1-abundance"
+  to = "/writing/007-new-models-of-music-release-pt-1-abundance/"
+  status = 301
+
+[[redirects]]
+  from = "/writing/new-models-of-music-release-pt-2-scarcity"
+  to = "/writing/008-new-models-of-music-release-pt-2-scarcity/"
+  status = 301
+
+[[redirects]]
+  from = "/writing/building-better-online-spaces"
+  to = "/writing/009-building-better-online-spaces/"
+  status = 301

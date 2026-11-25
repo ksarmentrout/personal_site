@@ -74,3 +74,6 @@ yarn-error.log
 
 # playwright testing artifacts
 .playwright-mcp/
+
+# Local Netlify folder
+.netlify
