@@ -38,6 +38,9 @@ function toFigure(paragraph) {
   const img = paragraph.children.find(
     (c) => c.type === "element" && c.tagName === "img"
   )
+  // Images display at most 700px wide (see global.css), so tell the browser
+  // not to download a bigger version than that.
+  img.properties.sizes = "(max-width: 700px) 100vw, 700px"
   const caption = {
     type: "element",
     tagName: "figcaption",

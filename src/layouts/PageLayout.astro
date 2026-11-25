@@ -9,7 +9,7 @@ const { frontmatter } = Astro.props
 const name = Astro.url.pathname.replace(/\.html$/, "").replace(/\//g, "") || "home"
 ---
 <BaseLayout title={frontmatter.title} description={frontmatter.description}>
-  <div class={`content prose page-${name}`}>
+  <div class={`content prose page page-${name}`}>
     <slot />
   </div>
 </BaseLayout>
