@@ -1,0 +1,45 @@
+---
+// Wraps a single post: title, date, reading time, the post itself, tags,
+// and the writing footer.
+import { getImage } from "astro:assets"
+import BaseLayout from "./BaseLayout.astro"
+import WritingFooter from "../components/WritingFooter.astro"
+import { formatDate, readingTimeText, excerpt, tagUrl } from "../lib/posts.mjs"
+
+const { post } = Astro.props
+const { title, date, tags, featuredImage } = post.data
+
+// Link-preview image: the post's featuredImage, resized to 1200px wide.
+let image
+if (featuredImage) {
+  const card = await getImage({
+    src: featuredImage,
+    width: 1200,
+    format: featuredImage.format === "png" ? "png" : "jpg",
+  })
+  image = {
+    src: new URL(card.src, Astro.site).href,
+    width: card.attributes.width,
+    height: card.attributes.height,
+  }
+}
+
+// Load Twitter's embed script only on posts that contain embedded tweets.
+const hasTweets = post.body.includes("twitter-tweet")
+---
+<BaseLayout title={title} description={excerpt(post, 160)} image={image}>
+  <article class="content post">
+    <h1 class="post-title">{title}</h1>
+    <h3 class="post-date">{formatDate(date)} - {readingTimeText(post)}</h3>
+    <div class="prose">
+      <slot />
+    </div>
+    <h4 class="post-tags">
+      Tags: {tags.map((tag, i) => (
+        <>{i > 0 && ", "}<a href={tagUrl(tag)}>{tag}</a></>
+      ))}
+    </h4>
+  </article>
+  <WritingFooter />
+  {hasTweets && <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>}
+</BaseLayout>

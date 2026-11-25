@@ -1,0 +1,21 @@
+---
+// The /tags/ page: every tag with its post count, alphabetical.
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import { getPosts, tagUrl } from "../../lib/posts.mjs"
+
+const counts = new Map()
+for (const post of await getPosts()) {
+  for (const tag of post.data.tags) counts.set(tag, (counts.get(tag) || 0) + 1)
+}
+const tags = [...counts].sort(([a], [b]) => a.localeCompare(b))
+---
+<BaseLayout title="Tags">
+  <div class="content">
+    <h1 class="page-header">Tags</h1>
+    <ul>
+      {tags.map(([tag, count]) => (
+        <li><a href={tagUrl(tag)}>{tag} ({count})</a></li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

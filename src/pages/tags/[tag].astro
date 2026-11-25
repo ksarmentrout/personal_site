@@ -1,0 +1,30 @@
+---
+// One page per tag, e.g. /tags/music/, listing its posts newest first.
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import { getPosts, postUrl, tagSlug } from "../../lib/posts.mjs"
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))]
+  return tags.map((tag) => ({
+    params: { tag: tagSlug(tag) },
+    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }))
+}
+
+const { tag, posts } = Astro.props
+const header = `${posts.length} post${posts.length === 1 ? "" : "s"} tagged with "${tag}"`
+---
+<BaseLayout title={`Tag: ${tag}`}>
+  <div class="content">
+    <h1 class="page-header">{header}</h1>
+    <ul>
+      {posts.map((post) => (
+        <li><a href={postUrl(post)}>{post.data.title}</a></li>
+      ))}
+    </ul>
+    <div class="all-tags-link">
+      <a href="/tags/">All tags</a>
+    </div>
+  </div>
+</BaseLayout>

@@ -7,5 +7,8 @@ export default defineConfig({
   // Markdown ![]() images get resized copies + srcset automatically.
   image: { layout: "constrained", responsiveStyles: true },
   // The unified (remark/rehype) processor runs our caption plugin.
-  markdown: { processor: unified({ rehypePlugins: [figureCaptions] }) },
+  // smartypants is off so quotes stay exactly as typed ("straight", not “curly”).
+  markdown: {
+    processor: unified({ rehypePlugins: [figureCaptions], smartypants: false }),
+  },
 })
