@@ -1,0 +1,26 @@
+---
+// The /writing/ page: every listed post, newest first.
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import WritingFooter from "../../components/WritingFooter.astro"
+import { getPosts, isListed, postUrl, formatDate, readingTimeText, excerpt } from "../../lib/posts.mjs"
+
+const posts = (await getPosts()).filter(isListed)
+---
+<BaseLayout title="Writing">
+  <div class="content">
+    <h1 class="page-header">Writing</h1>
+    {posts.map((post) => (
+      <div class="entry">
+        <a href={postUrl(post)}>
+          <h3 class="entry-title">{post.data.title} </h3>
+          <div class="entry-meta">
+            <h5>{formatDate(post.data.date)}</h5>
+            <h5 class="entry-reading-time"> - {readingTimeText(post)}</h5>
+          </div>
+          <p>{excerpt(post)}</p>
+        </a>
+      </div>
+    ))}
+  </div>
+  <WritingFooter />
+</BaseLayout>

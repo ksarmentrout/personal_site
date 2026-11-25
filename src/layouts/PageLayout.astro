@@ -1,0 +1,15 @@
+---
+// Wraps the Markdown pages in src/pages/ (home, CV, works, 404).
+// Each page's frontmatter needs a `title` (used in the browser tab).
+// The page gets a CSS class from its URL, e.g. "page-cv" for /cv/, so
+// global.css can style one page without affecting the others.
+import BaseLayout from "./BaseLayout.astro"
+
+const { frontmatter } = Astro.props
+const name = Astro.url.pathname.replace(/\.html$/, "").replace(/\//g, "") || "home"
+---
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+  <div class={`content prose page page-${name}`}>
+    <slot />
+  </div>
+</BaseLayout>

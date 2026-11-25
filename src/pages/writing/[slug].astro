@@ -1,0 +1,20 @@
+---
+// One page per post in src/content/writing/, at the URL in its `path:` line.
+import { render } from "astro:content"
+import PostLayout from "../../layouts/PostLayout.astro"
+import { getPosts, postSlug } from "../../lib/posts.mjs"
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map((post) => ({
+    params: { slug: postSlug(post) },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+---
+<PostLayout post={post}>
+  <Content />
+</PostLayout>

@@ -1,0 +1,76 @@
+---
+// Site navigation: a single row of links on wide screens, a burger menu on
+// narrow ones (switch point is in global.css). Links come from src/config.mjs.
+import { NAV } from "../config.mjs"
+
+const links = NAV.filter((item) => !item.divider)
+const isExternal = (href) => href.startsWith("http")
+---
+<header class="site-header">
+  <nav class="nav-desktop" aria-label="Main">
+    <p>
+      {NAV.map((item) =>
+        item.divider ? (
+          <span class="nav-divider">|</span>
+        ) : (
+          <a class="nav-link" href={item.href} rel={isExternal(item.href) ? "noopener" : undefined}>
+            {item.label}
+          </a>
+        )
+      )}
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark mode">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+      </button>
+    </p>
+  </nav>
+
+  <div class="nav-mobile">
+    <button class="burger-icon" type="button" aria-expanded="false" aria-controls="burger-menu" aria-label="Menu">
+      <span class="bar1"></span>
+      <span class="bar2"></span>
+      <span class="bar3"></span>
+    </button>
+    <div id="burger-menu" class="burger-overlay" hidden>
+      <nav class="burger-menu" aria-label="Main">
+        <ul>
+          {links.map((item) => (
+            <li><a class="nav-link" href={item.href}>{item.label}</a></li>
+          ))}
+          <li>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark mode">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Burger menu: the icon opens and closes the overlay; Escape also closes it.
+  const icon = document.querySelector(".burger-icon")
+  const overlay = document.getElementById("burger-menu")
+  const setOpen = (open) => {
+    icon.classList.toggle("open", open)
+    icon.setAttribute("aria-expanded", String(open))
+    overlay.hidden = !open
+  }
+  icon.addEventListener("click", () => setOpen(overlay.hidden))
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !overlay.hidden) setOpen(false)
+  })
+
+  // Light/dark toggle: remembers the choice for next time.
+  for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+    button.addEventListener("click", () => {
+      const root = document.documentElement
+      const dark = root.dataset.theme !== "dark"
+      if (dark) root.dataset.theme = "dark"
+      else delete root.dataset.theme
+      try {
+        localStorage.setItem("theme", dark ? "dark" : "light")
+      } catch (e) {}
+    })
+  }
+</script>
