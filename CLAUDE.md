@@ -2,57 +2,43 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Build & Development Commands
+## Commands
 
 ```bash
-npm start              # Start Gatsby dev server (localhost:8000)
-npm run build          # Build production static site
-npm run serve          # Serve production build locally
-npm run clean          # Clear Gatsby cache and public directory
-npm run format         # Format code with Prettier
+npm run dev       # Astro dev server (localhost:4321)
+npm run build     # Production build into dist/
+npm run preview   # Serve dist/ locally
 ```
 
-**GraphQL Explorer**: Available at `http://localhost:8000/___graphql` during development.
+Node version is pinned in `.nvmrc` (24). Astro 7 requires Node ≥22.23.4.
 
-## Architecture Overview
+## Architecture
 
-This is a **Gatsby v5** static site generator project for a personal portfolio with blog functionality. Built on React 18 with Emotion CSS-in-JS styling.
+Static **Astro 7** site, deployed on Netlify (`netlify.toml` holds build settings, headers, and 301 redirects for historical post URLs). No React, no GraphQL, no CSS-in-JS.
 
-### Content Flow
+The owner is not a JS developer and edits the site by hand. Keep content in Markdown, keep code minimal and commented, and preserve the rule that a page's URL matches its file path. `README.md` documents where everything lives; keep it accurate when structure changes.
 
-1. **Markdown files** in `src/content/` contain blog posts with frontmatter (`title`, `date`, `path`, `draft`, `tags`, `featuredImage`)
-2. **gatsby-node.js** processes markdown at build time, creating slugs and generating pages
-3. **Templates** in `src/templates/` define how dynamic pages render (blog posts, tag archives)
-4. **GraphQL queries** fetch content data throughout the site
+### Content
 
-### Key Files
+- **Pages** are Markdown files in `src/pages/` (`index.md`, `cv.md`, `works.md`, `404.md`) using `layout: ../layouts/PageLayout.astro`. PageLayout adds a `page-<name>` class derived from the URL so CSS can target one page.
+- **Posts** are in `src/content/writing/YYYY-MM-DD-<slug>.md`, loaded by the `writing` collection (`src/content.config.mjs`, Zod schema). Frontmatter: `title`, `date`, `draft`, `path` (`/writing/<slug>`, which determines the URL), optional `featuredImage`, `tags`.
+- Post helpers (sorting, drafts in dev only, future-dated posts hidden from lists, date format, reading time, excerpts, tag slugs via lodash `kebabCase` to match old Gatsby URLs) are in `src/lib/posts.mjs`.
+- Routes: `src/pages/writing/index.astro`, `writing/[slug].astro`, `tags/index.astro`, `tags/[tag].astro`, `rss.xml.js`.
 
-- `gatsby-config.js` - Plugin configuration, site metadata
-- `gatsby-node.js` - Dynamic page creation from markdown, slug generation
-- `gatsby-browser.js` - Client-side imports (Prism theme, fonts)
-- `src/gatsby-plugin-theme-ui/index.js` - Theme colors (dark mode default, wine red `#d1567f` accent)
+### Markdown pipeline
 
-### Styling System
+`astro.config.mjs` uses the `unified()` processor from `@astrojs/markdown-remark` (not Astro 7's default Sätteri) so local plugins run:
+- `src/plugins/figure-captions.mjs` (rehype): a paragraph containing only an image becomes `<figure>` with the alt text as `<figcaption>`, plus a 700px `sizes` hint.
+- `src/plugins/section-breaks.mjs` (remark): `***` gets class `dinkus` (drawn as `*  *  *`); `---` stays a plain `<hr>`.
+- `smartypants: false` keeps quotes straight, matching the old site.
 
-- **Emotion** (`@emotion/styled`, `@emotion/react`) for CSS-in-JS components
-- **theme-ui** for theming with dark/light color modes
-- **Typography.js** with custom Google Fonts (Raleway, Expletus Sans, Open Sans, Montserrat)
-- Component-level CSS files in `src/components/`
+Images in `src/images/` referenced from Markdown are optimized automatically (`image.layout: "constrained"`).
 
-### Blog Post Frontmatter
+### Styling
 
-```yaml
----
-title: "Post Title"
-date: "2024-01-15"
-path: "/blog/post-slug"
-draft: false
-tags: ["tag1", "tag2"]
-featuredImage: "../images/image.jpg"
----
-```
+All CSS is in `src/styles/global.css`: section 1 is color/font variables (light default, `[data-theme="dark"]` overrides), sections 2–3 are base styles carried over verbatim from the old site's typography.js and layout.css, then component and per-page sections. No scoped `<style>` blocks in components.
 
-Posts with `draft: true` are excluded from production builds.
+Light is the default theme; the toggle in `src/components/Header.astro` stores the choice in localStorage, and an inline script in `BaseLayout.astro` applies it before paint. The nav list comes from `src/config.mjs` (`NAV`); analytics (GoatCounter) is off until `SITE.goatcounter` is set.
 
 ## Code Style
 
